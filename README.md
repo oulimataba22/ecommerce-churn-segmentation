@@ -1,15 +1,16 @@
-# 🛒 Projet E-Commerce — Segmentation Client & Prédiction du Churn
+# 🛒 Projet E-Commerce — Segmentation Client, Prédiction du Churn & Dashboard Interactif
 
-> Analyse complète d'un dataset e-commerce : nettoyage, feature engineering RFM, segmentation par clustering et prédiction du churn par classification.
+> Analyse complète d'un dataset e-commerce : nettoyage, feature engineering RFM, segmentation par clustering, prédiction du churn par classification — et visualisation interactive via une application Streamlit.
 
 ---
 
 ## 📌 Objectifs
 
-Ce projet répond à deux problématiques business concrètes :
+Ce projet répond à trois problématiques business concrètes :
 
 1. **Segmenter les clients** en groupes homogènes pour adapter les actions marketing
 2. **Prédire le churn** afin d'identifier les clients à risque avant qu'ils partent
+3. **Visualiser les insights** via un dashboard interactif accessible à un profil non-technique
 
 ---
 
@@ -41,7 +42,8 @@ Ce projet répond à deux problématiques business concrètes :
 3. Feature Engineering — Construction de la table client (RFM)
 4. Segmentation par Clustering (K-Means)
 5. Prédiction du Churn (Classification)
-6. Conclusions métier
+6. Dashboard interactif Streamlit
+7. Conclusions métier
 ```
 
 ---
@@ -50,8 +52,10 @@ Ce projet répond à deux problématiques business concrètes :
 
 - **Python 3**
 - `pandas`, `numpy` — manipulation des données
-- `matplotlib`, `seaborn` — visualisation
+- `matplotlib`, `seaborn` — visualisation statique
+- `plotly` — visualisation interactive
 - `scikit-learn` — clustering (K-Means) et classification (Random Forest, Gradient Boosting, Logistic Regression)
+- `streamlit` — dashboard interactif
 
 ---
 
@@ -75,7 +79,39 @@ Ce projet répond à deux problématiques business concrètes :
 
 ---
 
-## 🚀 Lancer le projet
+## 📈 Dashboard Streamlit
+
+Le dashboard offre une interface interactive pour explorer les données sans avoir à ouvrir le notebook.
+
+### Pages disponibles
+
+| Page | Contenu |
+|---|---|
+| **Vue d'ensemble** | KPIs globaux (CA, commandes, clients, produits) + revenu mensuel + répartition par pays |
+| **Tendances temporelles** | Revenu cumulatif, activité par jour de semaine, évolution du panier moyen |
+| **Produits** | Top produits par revenu et quantité, matrice prix × volume |
+| **Clients (RFM)** | Segmentation automatique Champion / Loyal / À risque / Inactif + tableau de scoring |
+| **Géographie** | Carte choroplèthe interactive, comparaison multi-pays |
+
+### Fonctionnalités
+
+- Filtres globaux par **période** et **pays** (sidebar)
+- Tous les graphiques se mettent à jour instantanément
+- Cache des données avec `@st.cache_data` pour des performances optimales sur 540K lignes
+
+### Lancer le dashboard
+
+```bash
+# Installer les dépendances
+pip install -r requirements.txt
+
+# Lancer l'application
+streamlit run ecommerce_dashboard.py
+```
+
+---
+
+## 🚀 Lancer le projet complet
 
 ```bash
 # Cloner le dépôt
@@ -85,8 +121,11 @@ cd ecommerce-churn-segmentation
 # Installer les dépendances
 pip install -r requirements.txt
 
-# Lancer le notebook
+# Lancer le notebook d'analyse
 jupyter notebook correction_ecommerce.ipynb
+
+# Lancer le dashboard interactif
+streamlit run ecommerce_dashboard.py
 ```
 
 ---
@@ -94,8 +133,9 @@ jupyter notebook correction_ecommerce.ipynb
 ## 📁 Structure du projet
 
 ```
-├── ecommerce.ipynb              # Notebook principal
-├── ecommerce_data.csv           # Dataset 
+├── correction_ecommerce.ipynb   # Notebook principal (analyse complète)
+├── ecommerce_dashboard.py       # Application Streamlit
+├── ecommerce_data.csv           # Dataset
 ├── requirements.txt             # Dépendances Python
 └── README.md
 ```
@@ -109,6 +149,7 @@ jupyter notebook correction_ecommerce.ipynb
 - **Standardisation** obligatoire avant clustering (K-Means sensible aux échelles)
 - **Baseline comparée** : Logistic Regression → Random Forest → Gradient Boosting
 - **Classe déséquilibrée** gérée via `class_weight='balanced'`
+- **Cache Streamlit** (`@st.cache_data`) pour éviter de recharger 540K lignes à chaque interaction
 
 ---
 
